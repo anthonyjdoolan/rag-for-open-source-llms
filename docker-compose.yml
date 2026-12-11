@@ -1,14 +1,11 @@
 services:
-  langchain_ollama:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: "langchain_ollama"
-    network_mode: "host"
-    # Publish ports
-    # Note that the firewall needs to allow access to these ports.
-    # ports:
-      # - "8000:8000"
-      # - "11411:11411"
+  music_agent:
+    build: .
+    container_name: "music_agent"
+    environment:
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen3:4b}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - "./app:/rag/app"

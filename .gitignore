@@ -1,6 +1,14 @@
 __pycache__/
 *.pyc
-app/recipes
 mmm.txt
 .vscode
 .DS_Store
+app/store/
+app/.hf-cache/
+*.mp3
+*.flac
+*.wav
+
+# Old project
+.archive/app/recipes
+.archive/venv/
